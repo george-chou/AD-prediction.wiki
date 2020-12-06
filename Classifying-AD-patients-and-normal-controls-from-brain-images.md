@@ -174,7 +174,7 @@ The exact name, voxel and label information shows in the appendix CSV file. It c
 
 ## SVM
 
-In this section, we use python to finish the whole task through Anaconda. We divided the whole process into several steps.
+In this section, we use python to finish the whole task by dividing the whole process into several steps.
 
 1. We import some necessary packages. Then we create one “norm” function to finish the voxel normalization process. The code of this step shows as below:
 
