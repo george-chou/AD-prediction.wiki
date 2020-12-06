@@ -159,15 +159,15 @@ Besides, we do a quite similar operation to the test dataset. Overall, we receiv
 In this step, we used the “fslstats” function to calculate the volume of the coincident area of the grey matter space and each transformed AAL mask. Then we use the “echo -n Value >> filename” function to save the calculated results (Value) to one CSV file in one row. Also, we use the “echo -e Value >> filename” to save the value to the next row. The main code shows as below:
 
 <div align=center>
-<img width="605" src="https://george-chou.github.io/covers/AD/f10.png"/><br>
+<img width="80%" src="https://george-chou.github.io/covers/AD/f10.png"/><br>
 <b>Figure 10: Code of measurement</b>
 </div>
 
 After this code, we can receive one CSV file. In this CSV file, each of 40 training datasets has one name value, 90 voxel value and one label value. Meanwhile, each of 10 testing datasets has one name value, 90 voxel value without label value. There are some parts of the CSV file shown as follow:
 
 <div align=center>
-<img width="605" src="https://george-chou.github.io/covers/AD/f11.png"/><br>
-<b>Figure 11: Example of CSV file</b>
+<img width="80%" src="https://george-chou.github.io/covers/AD/f11.png"/><br>
+<b>Figure 11: The output CSV file</b>
 </div>
 
 The exact name, voxel and label information shows in the appendix CSV file. It concludes the information of both training and testing datasets. Overall, we generated the required CSV file in this section, which is to finish the final SVM section.
@@ -218,7 +218,7 @@ There are some different choices that we faced during this project, and we can d
 
 In the skull stripping step, we have found that the initial results of skull stripping are not satisfied. Then we tried two different strategies to deal with this issue. Firstly, we tried to set the central position manually. Then, we used one shell command to finish this process. The advantage of manual operation is of high accuracy. However, it will cost more time to finish this part. The shell command can finish this improvement more quickly with satisfying results.
 
-## grey matter or grey matter mask
+## Grey matter or grey matter mask
 
 In the measurement step, we use the grey matter mask to calculate the area with the different AAL mask. However, in our first lab, we use the brain area calculated with two AAL masks. Then we think about this issue and try both grey matters and grey matter masks. Finally, we find that the volume result is the same. Therefore, we can use grey matter masks directly to calculate with different AAL masks.
 
