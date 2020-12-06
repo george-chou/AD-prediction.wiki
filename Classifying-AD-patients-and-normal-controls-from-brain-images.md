@@ -152,13 +152,56 @@ After these four steps, we can receive the transformed AAL atlas overlaid on eac
 <b>Figure 1-1 Transformed AAL atlas example</b>
 </div>
 
+Besides, we do a quite similar operation to the test dataset. Overall, we received 50 transformed AAL atlas during this step.
 
+## Measurement
 
+In this step, we used the “fslstats” function to calculate the volume of the coincident area of the grey matter space and each transformed AAL mask. Then we use the “echo -n Value >> filename” function to save the calculated results (Value) to one CSV file in one row. Also, we use the “echo -e Value >> filename” to save the value to the next row. The main code shows as below:
 
+<div align=center>
+<img width="605" src="https://george-chou.github.io/covers/MIC/w1.PNG"/><br>
+<b>Figure 1-1 Code of measurement</b>
+</div>
 
+After this code, we can receive one CSV file. In this CSV file, each of 40 training datasets has one name value, 90 voxel value and one label value. Meanwhile, each of 10 testing datasets has one name value, 90 voxel value without label value. There are some parts of the CSV file shown as follow:
 
+<div align=center>
+<img width="605" src="https://george-chou.github.io/covers/MIC/w1.PNG"/><br>
+<b>Figure 1-1 Example of CSV file</b>
+</div>
 
+The exact name, voxel and label information shows in the appendix CSV file. It concludes the information of both training and testing datasets. Overall, we generated the required CSV file in this section, which is to finish the final SVM section.
 
+## SVM
+
+In this section, we use python to finish the whole task through Anaconda. We divided the whole process into several steps.
+
+1. We import some necessary packages. Then we create one “norm” function to finish the voxel normalization process. The code of this step shows as below:
+
+<div align=center>
+<img width="605" src="https://george-chou.github.io/covers/MIC/w1.PNG"/><br>
+<b>Figure 1-1 Import packages and create normalization function</b>
+</div>
+
+2. Then we separate the 40 training datasets to 30 training datasets and ten validation datasets because this validation process can let us know the performance of SVM. Then we load training datasets, validation datasets and testing datasets one by one, which shows as follow:
+
+<div align=center>
+<img width="605" src="https://george-chou.github.io/covers/MIC/w1.PNG"/><br>
+<b>Figure 1-1 Code of loading training datasets</b>
+</div>
+
+<div align=center>
+<img width="605" src="https://george-chou.github.io/covers/MIC/w1.PNG"/><br>
+<b>Figure 1-1 Code of loading validation datasets</b>
+</div>
+
+<div align=center>
+<img width="605" src="https://george-chou.github.io/covers/MIC/w1.PNG"/><br>
+<b>Figure 1-1 Code of loading testing datasets</b>
+</div>
+
+3. After loading datasets, we use linear SVM to train it through training datasets first.  
+Then we use the “predict” function to predict the test results (1 means the AD patient). Finally, we use the “score” function to test the predictability of SVM. The code shows as below:
 
 
 
