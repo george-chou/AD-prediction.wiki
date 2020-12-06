@@ -17,5 +17,149 @@ AD stands for Alzheimer's disease. It is a progressive, irreversible brain disor
 
 Brain image processing performs some operations on a brain image to get an enhanced image or to extract some useful information from it. Most common operations in brain image processing are brain extraction, brain image alignment, brain parcellation and brain tissue segmentation. In this project, brain image processing plays a role of pre-processing for the forward image classification.
 
+# Methodology
+
+## FSL
+
+FSL stands for FMRIB Software Library, which is a comprehensive library of analysis tools for FMRI, MRI and DTI brain imaging data. Most of the tools in FSL can be run both from the command line and as GUIs. For example, the FSLeyes, we can browse and process brain images by UI operations on FSLeyes rather than typing command lines. This function is good because we are likely to type wrong commands into a terminal when we want to do some operations, and it helps us avoid boring typing behaviours. In this project, we are using this library to conduct brain image preprocessing, because all the wanted functions among the steps to achieve our goal are integrated into this library. With the combination of Unix Shell commands, we can process brain images in batches. 
+
+## Shell & Python
+
+### Shell Script
+
+A Shell provides an interface to the Unix system. It gathers input and executes computer programs based on the input. As a program finishes executing, it displays that program's output.
+
+The base concept of a shell script is a list of commands, which are in the order of execution. In this project, the shell script plays an essential role in brain image preprocessing. The batch commands of brain extraction, tissue segmentation, registration and measurement all rely on the shell script. 
+ 
+Shell Script can also define variables; this function not only decreases the error rate of programming but also turns code briefer and more precise. In this project, using variables to replace many prolix file paths is a good option. 
+
+### Python
+
+Python is a cross-platform programming language, which is a high-level scripting language that combines interpretation, compilation, interactivity and object-oriented. It was initially for writing shells. With the continuous update of the version and the addition of new language features, the more it is used for the development of independent and large-scale projects. 
+
+Besides, Python’s package management, which is a collection of modules, can provide us with functions written by others. For example, the API of the SVM training module is from the third-party group called “sklearn”, and its installation depends on “pip”, which is a syntax from the package management. 
+
+## SVM
+
+SVM stands for Support Vector Machine, it is a generalized linear classifier that performs binary classification of data according to supervised learning, and its decision boundary is the maximum margin for solving the maximum-margin hyperplane. SVMs belong to supervised learning machine learning models widely used for classification and regression tasks.
+
+<div align=center>
+<img width="605" src="https://george-chou.github.io/covers/MIC/w1.PNG"/><br>
+<b>Figure 1-1 Schematic diagram of SVM</b>
+</div>
+
+## Steps to achieve the goal
+
+### Skull Stripping
+
+This step aims to extract the brain from raw MRI images because AD features embody in brain shapes. We can use the “bet” command in the FSL environment to achieve brain extraction and browse the result using FSLeyes. The argument “-c” leads the location parameters; if the location is not ideal for view, we will use that argument to refine brain extraction results. 
+ 
+In this project, we need to insert related command lines into the assigned position of the Unix Shell, because the data contains many subjects, which requires batch addressing.
+
+### Tissue Segmentation
+
+This step aims to segment the brain into grey matters. We can use the “fast” command in the FSL environment to achieve tissue segmentation. Here we need to generate the mask excluding CSF mask and white mask. The related batch commands integrate into Shell Script. The segmentation step will generate many mid products, so using the “rm” command to clean temp files is necessary. The most time cost of one single segmentation operation mainly comes from “fast” command.
+
+### Registration
+
+This step aims to register the common space to native space, so it is usually called brain image alignment. This procedure can align different brain image slices and find locations of slices with the most similar orientation to each other. It contains two sorts of registration: affine registration and deformable registration. Affine registration is a linear transform, while deformable registration is a non-linear transform. Here shows the difference between the two types of registration: 
+
+<div align=center>
+<b>Table 1-1 Comparison between affine and deformable registration</b>
+<img width="605" src="https://george-chou.github.io/covers/MIC/w1.PNG"/><br>
+</div>
+
+Then transform atlas with the “coeff” file generated by deformable registration, to achieve that, we should use the “reg_resample” command in FSL. This procedure also takes a relatively long time. 
+
+### Measurement
+
+This step aims to measure the volumes of ROIs with the generated masks(transformed atlas). Currently, the command “fslstats” is useful; the inputs of this command are image and mask, respectively. The image awaits to calculate overlay volumes of transformed altas for ROI volumes; these volumes carry shape and position information of the brain, which can reflect the physical status of the tested brain image. Then the volume data formed as a “.csv” file will be used for training the classifier, which is the preparation for AD prediction. From now on, all the shell script works are over. 
+
+### Classification
+
+This step is to train the SVM classifier and use the trained SVM to make AD predictions, which depends on Python. The grey matter of AD patients has lesions at the designated location. Its classification condition is to learn many AD lesion features at the lesions, and then give a new MRI image to determine whether there are AD lesions at multiple locations of lesions. The whole process is like a regression of a mathematical model, which embodies the essence of machine learning. The computation of accuracy is required to test the performance of a trained classifier.
+
+# Results
+
+## Skull Stripping
+
+In this step, we use the “bet” function to extract the brain image from the whole head. The added code is as follow:
+
+<div align=center>
+<img width="605" src="https://george-chou.github.io/covers/MIC/w1.PNG"/><br>
+<b>Figure 1-1 The main code of skull stripping</b>
+</div>
+
+After this extraction process, we can receive the brain image. However, some results are not satisfying, which shows as below:
+
+<div align=center>
+<img width="605" src="https://george-chou.github.io/covers/MIC/w1.PNG"/><br>
+<b>Figure 1-1 Initial extracted brain and head</b>
+</div>
+
+This extraction result is not satisfied enough; this is because of the incorrect setting of the centre position of the brain. Therefore, we need to figure this issue out, and we tried two different strategies: 
+
+1. Set the central position manually. We can use Fsleyes to acquire the central position of the brain and regenerate the incorrect cases;
+2. Use another shell file to align the raw MRI images to its common space.
+
+We tried these two methods together and made the skull stripping results more accurate, which shows as follow:
+
+<div align=center>
+<img width="605" src="https://george-chou.github.io/covers/MIC/w1.PNG"/><br>
+<b>Figure 1-1 Contrast of initial result (green) and improved result (red)</b>
+</div>
+
+Besides, we run a similar code to finish the skull stripping process of testing data. Then we use the shell file mentioned improving the stripping results. Overall, we finish the first step of skull stripping.
+
+## Tissue Segmentation
+
+In this step, we use the “fast” function to generate the segmentation area of grey matter. Then we use the “mv” function to rename the grey matter segmentation results and use the “rm” function to delete the useless file. The whole changed code shows as below:
+
+<div align=center>
+<img width="605" src="https://george-chou.github.io/covers/MIC/w1.PNG"/><br>
+<b>Figure 1-1 Code of tissue segmentation</b>
+</div>
+
+Then we use Fsleyes to see the segmentation result, which shows as follow:
+
+<div align=center>
+<img width="605" src="https://george-chou.github.io/covers/MIC/w1.PNG"/><br>
+<b>Figure 1-1 Segmented Grey matter (yellow)</b>
+</div>
+
+Also, we run a similar code to finish the grey matter segmentation process of testing data. Overall, we finished the second step of the grey matter segmentation.
+
+## Registration
+
+In this part, we separated the process of code into four steps, which shows as below:
+
+<div align=center>
+<img width="605" src="https://george-chou.github.io/covers/MIC/w1.PNG"/><br>
+<b>Figure 1-1 Code of registration</b>
+</div>
+
+We finished the following tasks:
+
+1. We use reg_aladin function to conduct affine registration to match the MNI template;
+2. Then we use the affine transformation matrix to conduct deformable registration to refine the alignment, which is finished by the reg_f3d function;
+3. Then we bring the AAL atlas to the native space, by applying the transformation warpcoeff.nii.gz obtained through the above registration process, which is finished by the “reg_resample” function;
+4. Finally, we delete the useless intermediate files.
+
+After these four steps, we can receive the transformed AAL atlas overlaid on each case. Here is one example of the transformed AAL atlas in the first case, which shows as follow:
+
+<div align=center>
+<img width="605" src="https://george-chou.github.io/covers/MIC/w1.PNG"/><br>
+<b>Figure 1-1 Transformed AAL atlas example</b>
+</div>
+
+
+
+
+
+
+
+
+
+
 
 
