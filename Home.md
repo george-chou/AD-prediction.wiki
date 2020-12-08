@@ -1,5 +1,7 @@
 # Classifying AD patients and normal controls from brain images
 
+Welcome to the AD-prediction wiki!
+
 ## Purpose
 
 This project is for AD prediction. Students are expected to be applying what they have learnt in Lab 1 about brain image processing and in Lab 2 about medical image classification to complete this project. 
