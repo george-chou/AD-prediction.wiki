@@ -45,7 +45,7 @@ done
 After this extraction process, we can receive the brain image. However, some results are not satisfying, which shows as below:
 
 <div align=center>
-<img width="605" src="https://george-chou-github-io.vercel.app/covers/AD/f4.png"/><br>
+<img width="605" src="https://picrepo.netlify.app/AD-prediction/f4.png"/><br>
 <b>Figure 3: Initial extracted brain and head</b>
 </div>
 
@@ -57,7 +57,7 @@ This extraction result is not satisfied enough; this is because of the incorrect
 We tried these two methods together and made the skull stripping results more accurate, which shows as follow:
 
 <div align=center>
-<img width="605" src="https://george-chou-github-io.vercel.app/covers/AD/f5.png"/><br>
+<img width="605" src="https://picrepo.netlify.app/AD-prediction/f5.png"/><br>
 <b>Figure 4: Contrast of initial result (green) and improved result (red)</b>
 </div>
 
@@ -123,7 +123,7 @@ done
 Then we use Fsleyes to see the segmentation result, which shows as follow:
 
 <div align=center>
-<img width="605" src="https://george-chou-github-io.vercel.app/covers/AD/f7.png"/><br>
+<img width="605" src="https://picrepo.netlify.app/AD-prediction/f7.png"/><br>
 <b>Figure 5: Segmented Grey matter (yellow)</b>
 </div>
 
@@ -227,7 +227,7 @@ We finished the following tasks:
 After these four steps, we can receive the transformed AAL atlas overlaid on each case. Here is one example of the transformed AAL atlas in the first case, which shows as follow:
 
 <div align=center>
-<img width="605" src="https://george-chou-github-io.vercel.app/covers/AD/f9.png"/><br>
+<img width="605" src="https://picrepo.netlify.app/AD-prediction/f9.png"/><br>
 <b>Figure 6: Transformed AAL atlas example</b>
 </div>
 
@@ -332,7 +332,7 @@ done
 After this code, we can receive one CSV file. In this CSV file, each of 40 training datasets has one name value, 90 voxel value and one label value. Meanwhile, each of 10 testing datasets has one name value, 90 voxel value without label value. There are some parts of the CSV file shown as follow:
 
 <div align=center>
-<img width="80%" src="https://george-chou-github-io.vercel.app/covers/AD/f11.png"/><br>
+<img width="80%" src="https://picrepo.netlify.app/AD-prediction/f11.png"/><br>
 <b>Figure 7: The output CSV file</b>
 </div>
 
