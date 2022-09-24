@@ -23,7 +23,7 @@ Besides, Python’s package management, which is a collection of modules, can pr
 SVM stands for Support Vector Machine, it is a generalized linear classifier that performs binary classification of data according to supervised learning, and its decision boundary is the maximum margin for solving the maximum-margin hyperplane. SVMs belong to supervised learning machine learning models widely used for classification and regression tasks.
 
 <div align=center>
-<img width="605" src="https://george-chou-github-io.vercel.app/covers/AD/f2.png"/><br>
+<img width="605" src="https://picrepo.netlify.app/AD-prediction/f2.png"/><br>
 <b>Figure 2: Schematic diagram of SVM</b>
 </div>
 
