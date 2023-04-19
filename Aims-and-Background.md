@@ -9,7 +9,7 @@ There are 40 subjects (AD or normal controls) in the training set and ten issues
 AD stands for Alzheimer's disease. It is a progressive, irreversible brain disorder that slowly destroys memory and thinking skills, and eventually the capability to perform the simplest tasks. Compared with a normal brain, the AD brain has many characteristics in shape, such as extreme shrinkage of the cerebral cortex, severely enlarged ventricles and severe shrinkage of the hippocampus. These features can be embodied in brain images so that we can achieve classifications of AD patients and normal controls from them by machine learning.
 
 <div align=center>
-<img width="605" src="https://picrepo.netlify.app/AD-prediction/f1.png"/><br>
+<img width="605" src="https://user-images.githubusercontent.com/20459298/233102345-9b89a2bb-e91f-42cc-9164-ef4de7383b2d.png"/><br>
 <b>Figure 1: Comparison between normal brain and brain affected by AD</b>
 </div>
 
